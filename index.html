@@ -559,10 +559,10 @@ function generateArtwork() {
     const FONT_SIZE = 5;
 
     // Distance between text phrases.
-    const CELL_WIDTH = 72;
+    const CELL_WIDTH = 75;
 
     // Vertical text spacing.
-    const CELL_HEIGHT = 7;
+    const CELL_HEIGHT = 6;
 
     resultCtx.fillStyle = "#ffffff";
 
@@ -630,39 +630,38 @@ function generateArtwork() {
 
             // ORIGINAL IMAGE COLORS
 
-            if (colorMode === "original") {
+            // HIGH CONTRAST IMAGE COLORS
 
-                resultCtx.fillStyle =
-                    `rgb(${r},${g},${b})`;
+if (colorMode === "original") {
 
-            }
+    const contrast = 1.8;
 
-            // BLACK TEXT
+    const adjust = (value) => {
+        return Math.max(0, Math.min(255,
+            128 + (value - 128) * contrast
+        ));
+    };
 
-            else if (colorMode === "black") {
+    const nr = adjust(r);
+    const ng = adjust(g);
+    const nb = adjust(b);
 
-                const opacity =
-                    0.12 + (1 - brightness) * 0.88;
+    resultCtx.fillStyle =
+        `rgb(${nr},${ng},${nb})`;
 
-                resultCtx.fillStyle =
-                    `rgba(0,0,0,${opacity})`;
+}
 
-            }
+else if (colorMode === "black") {
 
-            // PINK TEXT
+    resultCtx.fillStyle = "#111111";
 
-            else if (colorMode === "pink") {
+}
 
-                const opacity =
-                    0.12 + (1 - brightness) * 0.88;
+else if (colorMode === "pink") {
 
-                resultCtx.fillStyle =
-                    `rgba(232,45,110,${opacity})`;
+    resultCtx.fillStyle = "#b51e50";
 
-            }
-
-
-            // Draw phrase
+}            // Draw phrase
 
             resultCtx.fillText(
                 phrase,
