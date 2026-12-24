@@ -5,392 +5,472 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Love in 60 Languages | Text Portrait Generator</title>
+<title>I Love You - Micro Text Photo Art</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 25px 15px;
-    background: #10101c;
-    color: #fff;
     font-family: Arial, sans-serif;
+    background: #fff5f7;
+    color: #242424;
 }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
+header {
     text-align: center;
+    padding: 35px 15px;
+    background: #ffffff;
+    border-bottom: 1px solid #f2d5df;
 }
 
 h1 {
-    color: #ff5c91;
-    font-size: 34px;
+    margin: 0;
+    color: #b81448;
+    font-size: 36px;
 }
 
-.subtitle {
-    color: #bbb;
+header p {
+    color: #777;
     line-height: 1.6;
 }
 
-.upload-box {
-    background: #1d1d30;
-    padding: 30px 15px;
-    border: 2px dashed #ff5c91;
-    border-radius: 15px;
-    margin: 30px 0;
+.container {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 15px;
 }
 
-input[type=file] {
-    display: block;
-    margin: 20px auto;
-    max-width: 100%;
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px #00000008;
 }
 
 .controls {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(210px, 1fr)
+    );
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input, select {
+    width: 100%;
+}
+
+input[type="range"] {
+    accent-color: #b81448;
+}
+
+input[type="file"], select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+}
+
+.buttons {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin: 20px 0;
-}
-
-select, input[type=range] {
-    accent-color: #ff4081;
-}
-
-select {
-    padding: 10px;
-    border-radius: 6px;
-    background: #292940;
-    color: white;
-    border: 1px solid #555;
-}
-
-button {
-    background: #ff4081;
-    color: white;
-    padding: 13px 24px;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    cursor: pointer;
-    margin: 6px;
-}
-
-button:hover {
-    background: #e91e63;
-}
-
-button:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-}
-
-.preview {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 10px;
     margin-top: 25px;
 }
 
-.preview-box {
-    background: #1d1d30;
-    padding: 15px;
-    border-radius: 12px;
-    min-width: 0;
-}
-
-.preview-box h3 {
-    color: #ff80ab;
-}
-
-.canvas-wrap {
-    width: 100%;
-    max-height: 650px;
-    overflow: auto;
-    background: #080810;
+button {
+    padding: 13px 20px;
+    border: none;
     border-radius: 8px;
+    background: #b81448;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #900c36;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #222;
+}
+
+.preview {
+    width: 100%;
+    height: 650px;
+    overflow: auto;
+    background: #e9e9e9;
+    border-radius: 10px;
+    text-align: center;
 }
 
 canvas {
     display: block;
+    margin: auto;
+    background: white;
+}
+
+#originalCanvas {
+    display: none;
+}
+
+#resultCanvas {
     width: 100%;
     height: auto;
-    max-width: none;
 }
 
 #status {
-    color: #ff80ab;
-    min-height: 22px;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #555;
 }
 
-.zoom-control {
-    margin: 20px auto;
-    color: #ddd;
+progress {
+    width: 100%;
+    height: 12px;
+    margin-top: 12px;
+    accent-color: #b81448;
 }
 
-.zoom-control input {
-    width: 180px;
-    vertical-align: middle;
+.zoom-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
 }
 
 footer {
-    color: #777;
-    margin-top: 40px;
+    text-align: center;
+    padding: 25px;
+    color: #888;
     font-size: 13px;
 }
 
-@media(max-width:650px) {
-    .preview {
-        grid-template-columns: 1fr;
+@media(max-width: 600px) {
+    h1 {
+        font-size: 26px;
     }
 
-    h1 {
-        font-size: 27px;
+    .preview {
+        height: 450px;
+    }
+
+    .panel {
+        padding: 15px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<header>
+
+<h1>❤️ I Love You</h1>
+
+<p>
+Turn your favourite photograph into millions
+of tiny expressions of love.
+<br>
+60 Languages. One Beautiful Image.
+</p>
+
+</header>
+
 <div class="container">
 
-    <h1>❤️ Love in 60 Languages</h1>
+<div class="panel">
 
-    <p class="subtitle">
-        Transform your photograph into beautiful multilingual
-        typography artwork.
-        <br>
-        Zoom in to discover 60 different ways to say I Love You.
-    </p>
+<div class="controls">
 
-    <div class="upload-box">
+<div>
+<label>Upload Photograph</label>
 
-        <h2>Upload Your Photograph</h2>
+<input
+    type="file"
+    id="imageUpload"
+    accept="image/*"
+>
+</div>
 
-        <p>Supported formats: JPG, PNG and WEBP</p>
+<div>
+<label>Output Resolution</label>
 
-        <input
-            type="file"
-            id="imageInput"
-            accept="image/jpeg,image/png,image/webp"
-        >
+<select id="resolution">
+    <option value="2000">2000 px</option>
+    <option value="4000">4000 px</option>
+    <option value="6000" selected>6000 px</option>
+    <option value="8000">8000 px</option>
+    <option value="10000">10000 px</option>
+    <option value="12000">12000 px</option>
+</select>
+</div>
 
-        <div class="controls">
+<div>
+<label>Color Mode</label>
 
-            <label>
-                Text style:
-                <select id="colorMode">
-                    <option value="original">Original photo colors</option>
-                    <option value="black">Black and white text</option>
-                    <option value="pink">Pink text</option>
-                </select>
-            </label>
+<select id="colorMode">
+    <option value="original">Dark Original Colors</option>
+    <option value="black">Deep Black</option>
+    <option value="pink">Dark Romantic Pink</option>
+</select>
+</div>
 
-            <label>
-                Output resolution:
-                <select id="resolution">
-                    <option value="2000">2000px</option>
-                    <option value="3000" selected>3000px</option>
-                    <option value="4000">4000px</option>
-                </select>
-            </label>
+<div>
+<label>
+Text Reduction:
+<span id="densityValue">20</span>x
+</label>
 
-        </div>
+<input
+    type="range"
+    id="density"
+    min="1"
+    max="30"
+    step="1"
+    value="20"
+>
+</div>
 
-        <button id="convertBtn" disabled>
-            ❤️ Generate Love Artwork
-        </button>
+<div>
+<label>
+Darkness:
+<span id="darknessValue">85</span>%
+</label>
 
-        <p id="status">Please upload an image to begin.</p>
+<input
+    type="range"
+    id="darkness"
+    min="0"
+    max="100"
+    value="85"
+>
+</div>
 
-    </div>
+<div>
+<label>
+Contrast:
+<span id="contrastValue">150</span>%
+</label>
 
-    <div class="preview">
-
-        <div class="preview-box">
-
-            <h3>Original Photograph</h3>
-
-            <div class="canvas-wrap">
-                <canvas id="originalCanvas"></canvas>
-            </div>
-
-        </div>
-
-        <div class="preview-box">
-
-            <h3>Multilingual Text Artwork</h3>
-
-            <div class="canvas-wrap" id="resultWrap">
-                <canvas id="resultCanvas"></canvas>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="zoom-control">
-
-        <label for="zoomSlider">
-            Artwork Zoom:
-            <span id="zoomValue">100%</span>
-        </label>
-
-        <br><br>
-
-        <input
-            type="range"
-            id="zoomSlider"
-            min="100"
-            max="500"
-            value="100"
-            step="25"
-        >
-
-    </div>
-
-    <button id="downloadBtn" disabled>
-        Download High-Resolution PNG
-    </button>
-
-    <footer>
-        Made with ❤️ in 60 Languages
-    </footer>
+<input
+    type="range"
+    id="contrast"
+    min="100"
+    max="250"
+    value="150"
+>
+</div>
 
 </div>
 
+<div class="buttons">
+
+<button id="generateButton" onclick="generateArtwork()">
+Generate Artwork
+</button>
+
+<button id="pngButton" onclick="downloadPNG()" disabled>
+Download HD PNG
+</button>
+
+<button id="svgButton" onclick="downloadSVG()" disabled>
+Download Vector SVG
+</button>
+
+<button class="secondary" onclick="resetArtwork()">
+Reset
+</button>
+
+</div>
+
+<div id="status">
+Upload your photograph to begin.
+</div>
+
+<progress id="progress" value="0" max="100"></progress>
+
+</div>
+
+<div class="panel">
+
+<div class="zoom-controls">
+
+<button onclick="zoomOut()">−</button>
+
+<button onclick="zoomIn()">+</button>
+
+<button onclick="resetZoom()">Fit Image</button>
+
+<strong id="zoomLevel">100%</strong>
+
+</div>
+
+<div class="preview" id="preview">
+
+<canvas id="resultCanvas"></canvas>
+
+</div>
+
+<canvas id="originalCanvas"></canvas>
+
+</div>
+
+</div>
+
+<footer>
+Made with love ❤️ | 60 Languages | Micro Typography
+</footer>
 
 <script>
 
-// ========================================
-// 60 LANGUAGES - I LOVE YOU
-// ========================================
-
 const languages = [
 
-"मैं तुमसे प्यार करता हूँ",
-"Te amo",
-"Je t'aime",
-"Ich liebe dich",
-"Ti amo",
-"Eu te amo",
-"Ik hou van jou",
-"Я тебя люблю",
-"Я тебе кохаю",
-"Kocham cię",
-"Miluji tě",
-"Ľúbim ťa",
-"Szeretlek",
-"Te iubesc",
-"Σ' αγαπώ",
-"Seni seviyorum",
-"أحبك",
-"אני אוהב אותך",
-"دوستت دارم",
-"میں تم سے محبت کرتا ہوں",
-"আমি তোমাকে ভালোবাসি",
-"ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
-"હું તને પ્રેમ કરું છું",
-"मी तुझ्यावर प्रेम करतो",
-"நான் உன்னை காதலிக்கிறேன்",
-"నేను నిన్ను ప్రేమిస్తున్నాను",
-"ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
-"ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
-"මම ඔයාට ආදරෙයි",
-"म तिमीलाई माया गर्छु",
-"我爱你",
-"愛してる",
-"사랑해",
-"ฉันรักคุณ",
-"Anh yêu em",
-"Aku cinta kamu",
-"Saya cintakan awak",
-"Mahal kita",
-"Nakupenda",
-"እወድሃለሁ",
-"Mo nifẹ rẹ",
-"Ngiyakuthanda",
-"Ek is lief vir jou",
-"Tá grá agam duit",
-"Rwy'n dy garu di",
-"Tha gaol agam ort",
-"Ég elska þig",
-"Jeg elsker deg",
-"Jag älskar dig",
-"Jeg elsker dig",
-"Rakastan sinua",
-"Ma armastan sind",
-"Es tevi mīlu",
-"Aš tave myliu",
-"Volim te",
-"Волим те",
-"Обичам те",
-"Те сакам",
-"Të dua"
+    "I Love You",
+    "Je t’aime",
+    "Te Amo",
+    "Ich liebe dich",
+    "Ti Amo",
+    "Eu te amo",
+    "Я тебя люблю",
+    "我爱你",
+    "愛してる",
+    "사랑해",
+    "मैं तुमसे प्यार करता हूँ",
+    "আমি তোমাকে ভালোবাসি",
+    "میں تم سے محبت کرتا ہوں",
+    "أحبك",
+    "دوستت دارم",
+    "Seni seviyorum",
+    "Σ’ αγαπώ",
+    "Ik hou van jou",
+    "Jag älskar dig",
+    "Jeg elsker dig",
+    "Jeg elsker deg",
+    "Rakastan sinua",
+    "Kocham cię",
+    "Miluji tě",
+    "Ľúbim ťa",
+    "Szeretlek",
+    "Te iubesc",
+    "Обичам те",
+    "Волим те",
+    "Volim te",
+    "Ljubim te",
+    "Я тебе кохаю",
+    "Я цябе кахаю",
+    "Aš tave myliu",
+    "Es tevi mīlu",
+    "Ma armastan sind",
+    "אני אוהב אותך",
+    "ฉันรักคุณ",
+    "Anh yêu em",
+    "Aku cinta kamu",
+    "Saya cinta padamu",
+    "Mahal kita",
+    "ខ្ញុំស្រឡាញ់អ្នក",
+    "ຂ້ອຍຮັກເຈົ້າ",
+    "မင်းကိုချစ်တယ်",
+    "म तिमीलाई माया गर्छु",
+    "මම ඔයාට ආදරෙයි",
+    "நான் உன்னை காதலிக்கிறேன்",
+    "నేను నిన్ను ప్రేమిస్తున్నాను",
+    "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+    "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+    "હું તને પ્રેમ કરું છું",
+    "मी तुझ्यावर प्रेम करतो",
+    "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+    "Nakupenda",
+    "Ngiyakuthanda",
+    "Ek is lief vir jou",
+    "Aloha wau iā ʻoe",
+    "Is breá liom tú",
+    "Rwy’n dy garu di"
 
 ];
-
-
-// ========================================
-// ELEMENTS
-// ========================================
-
-const imageInput = document.getElementById("imageInput");
-const convertBtn = document.getElementById("convertBtn");
-const downloadBtn = document.getElementById("downloadBtn");
-const status = document.getElementById("status");
 
 const originalCanvas =
     document.getElementById("originalCanvas");
 
+const originalCtx =
+    originalCanvas.getContext("2d");
+
 const resultCanvas =
     document.getElementById("resultCanvas");
 
-const originalCtx = originalCanvas.getContext(
-    "2d",
-    { willReadFrequently: true }
-);
+const resultCtx =
+    resultCanvas.getContext("2d");
 
-const resultCtx = resultCanvas.getContext("2d");
+const statusText =
+    document.getElementById("status");
+
+const progress =
+    document.getElementById("progress");
+
+const preview =
+    document.getElementById("preview");
 
 let uploadedImage = null;
-let generated = false;
 
+let zoom = 1;
 
-// ========================================
-// IMAGE UPLOAD
-// ========================================
+let svgElements = [];
 
-imageInput.addEventListener("change", function(event) {
+let artworkReady = false;
+
+let artworkWidth = 0;
+let artworkHeight = 0;
+let artworkFontSize = 0;
+
+const MAX_PHRASES = 500000;
+
+function updateSlider(id, output) {
+
+    const slider = document.getElementById(id);
+
+    slider.addEventListener("input", function() {
+
+        document.getElementById(output)
+            .textContent = this.value;
+
+    });
+
+}
+
+updateSlider("density", "densityValue");
+
+updateSlider("darkness", "darknessValue");
+
+updateSlider("contrast", "contrastValue");
+
+document.getElementById("imageUpload")
+.addEventListener("change", function(event) {
 
     const file = event.target.files[0];
 
     if (!file) return;
 
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-        status.textContent = "Please select a JPG, PNG or WEBP image.";
-        return;
-    }
-
-    if (file.size > 20 * 1024 * 1024) {
-        status.textContent = "Maximum upload size is 20 MB.";
-        return;
-    }
-
-    const imageURL = URL.createObjectURL(file);
+    const url = URL.createObjectURL(file);
 
     const img = new Image();
 
@@ -398,342 +478,689 @@ imageInput.addEventListener("change", function(event) {
 
         uploadedImage = img;
 
-        const maxSize = 4000;
+        originalCanvas.width = img.width;
+
+        originalCanvas.height = img.height;
+
+        originalCtx.drawImage(img, 0, 0);
+
+        artworkReady = false;
+
+        svgElements = [];
+
+        document.getElementById("pngButton")
+            .disabled = true;
+
+        document.getElementById("svgButton")
+            .disabled = true;
 
         const scale = Math.min(
             1,
-            maxSize / Math.max(img.width, img.height)
+            1200 / Math.max(img.width, img.height)
         );
 
-        const width = Math.round(img.width * scale);
-        const height = Math.round(img.height * scale);
+        resultCanvas.width =
+            Math.max(1, Math.round(img.width * scale));
 
-        originalCanvas.width = width;
-        originalCanvas.height = height;
+        resultCanvas.height =
+            Math.max(1, Math.round(img.height * scale));
 
-        originalCtx.drawImage(
+        resultCtx.drawImage(
             img,
             0,
             0,
-            width,
-            height
+            resultCanvas.width,
+            resultCanvas.height
         );
 
-        convertBtn.disabled = false;
-        downloadBtn.disabled = true;
+        resetZoom();
 
-        generated = false;
+        progress.value = 0;
 
-        status.textContent =
-            "Image uploaded successfully! Ready to convert.";
+        statusText.textContent =
+            "Image uploaded. Click Generate Artwork.";
 
-        URL.revokeObjectURL(imageURL);
+        URL.revokeObjectURL(url);
 
     };
 
     img.onerror = function() {
 
-        status.textContent = "Unable to load this image.";
+        URL.revokeObjectURL(url);
 
-        URL.revokeObjectURL(imageURL);
+        statusText.textContent =
+            "Unable to open this image.";
 
     };
 
-    img.src = imageURL;
+    img.src = url;
 
 });
 
+function clamp(value, min, max) {
 
-// ========================================
-// GENERATE ARTWORK
-// ========================================
+    return Math.max(min, Math.min(max, value));
 
-convertBtn.addEventListener("click", function() {
+}
 
-    if (!uploadedImage) return;
+function escapeXML(text) {
 
-    convertBtn.disabled = true;
-    downloadBtn.disabled = true;
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
 
-    status.textContent =
-        "Generating your high-resolution love artwork...";
+}
 
-    setTimeout(function() {
+function getColor(r, g, b, mode, darkness, contrast) {
 
-        try {
+    const brightness = (
+        r * 0.299 +
+        g * 0.587 +
+        b * 0.114
+    ) / 255;
 
-            generateArtwork();
+    const gamma = 1 + darkness * 2;
 
-            generated = true;
+    const adjust = function(value) {
 
-            downloadBtn.disabled = false;
+        let normalized = value / 255;
 
-            status.textContent =
-                "Your multilingual artwork is ready! ❤️";
+        normalized = clamp(
+            (normalized - 0.5) * contrast + 0.5,
+            0,
+            1
+        );
 
-        } catch(error) {
+        normalized = Math.pow(normalized, gamma);
 
-            console.error(error);
+        return Math.round(normalized * 255);
 
-            status.textContent =
-                "Error generating artwork. Try a smaller resolution.";
-
-        }
-
-        convertBtn.disabled = false;
-
-    }, 100);
-
-});
-
-
-// ========================================
-// TEXT MOSAIC GENERATOR
-// ========================================
-
-function generateArtwork() {
-
-    const sourceWidth = originalCanvas.width;
-    const sourceHeight = originalCanvas.height;
-
-    const selectedResolution = Number(
-        document.getElementById("resolution").value
-    );
-
-    const scale = Math.min(
-        1,
-        selectedResolution / Math.max(sourceWidth, sourceHeight)
-    );
-
-    const width = Math.max(
-        1,
-        Math.round(sourceWidth * scale)
-    );
-
-    const height = Math.max(
-        1,
-        Math.round(sourceHeight * scale)
-    );
-
-    resultCanvas.width = width;
-    resultCanvas.height = height;
-
-    // Read original photo
-
-    const tempCanvas = document.createElement("canvas");
-
-    tempCanvas.width = width;
-    tempCanvas.height = height;
-
-    const tempCtx = tempCanvas.getContext(
-        "2d",
-        { willReadFrequently: true }
-    );
-
-    tempCtx.drawImage(
-        originalCanvas,
-        0,
-        0,
-        width,
-        height
-    );
-
-    const imageData = tempCtx.getImageData(
-        0,
-        0,
-        width,
-        height
-    );
-
-    const pixels = imageData.data;
-
-    const colorMode =
-        document.getElementById("colorMode").value;
-
-
-    // ====================================
-    // MICRO TEXT SETTINGS
-    // ====================================
-
-    // Smaller text reveals details on zoom.
-    const FONT_SIZE = 1.85;
-
-    // Distance between text phrases.
-    const CELL_WIDTH = 45;
-
-    // Vertical text spacing.
-    const CELL_HEIGHT = 2;
-
-    resultCtx.fillStyle = "#ffffff";
-
-    resultCtx.fillRect(
-        0,
-        0,
-        width,
-        height
-    );
-
-    resultCtx.font =
-        `300 ${FONT_SIZE}px Arial`;
-
-    resultCtx.textAlign = "left";
-    resultCtx.textBaseline = "middle";
-
-    let languageIndex = 0;
-
-
-    // ====================================
-    // DRAW MULTILINGUAL TEXT
-    // ====================================
-
-    for (
-        let y = 0;
-        y < height;
-        y += CELL_HEIGHT
-    ) {
-
-        for (
-            let x = 0;
-            x < width;
-            x += CELL_WIDTH
-        ) {
-
-            const sampleX = Math.min(
-                width - 1,
-                x + Math.floor(CELL_WIDTH / 2)
-            );
-
-            const sampleY = Math.min(
-                height - 1,
-                y + Math.floor(CELL_HEIGHT / 2)
-            );
-
-            const index =
-                (sampleY * width + sampleX) * 4;
-
-            const r = pixels[index];
-            const g = pixels[index + 1];
-            const b = pixels[index + 2];
-
-            const brightness =
-                (r * 0.299 +
-                 g * 0.587 +
-                 b * 0.114) / 255;
-
-            const phrase =
-                languages[
-                    languageIndex % languages.length
-                ];
-
-            languageIndex++;
-
-
-            // ORIGINAL IMAGE COLORS
-
-            // HIGH CONTRAST IMAGE COLORS
-
-if (colorMode === "original") {
-
-    const contrast = 1.8;
-
-    const adjust = (value) => {
-        return Math.max(0, Math.min(255,
-            128 + (value - 128) * contrast
-        ));
     };
 
-    const nr = adjust(r);
-    const ng = adjust(g);
-    const nb = adjust(b);
+    if (mode === "original") {
 
-    resultCtx.fillStyle =
-        `rgb(${nr},${ng},${nb})`;
+        return `rgb(${adjust(r)},${adjust(g)},${adjust(b)})`;
 
-}
+    }
 
-else if (colorMode === "black") {
+    const adjustedBrightness = clamp(
+        (brightness - 0.5) * contrast + 0.5,
+        0,
+        1
+    );
 
-    resultCtx.fillStyle = "#111111";
+    const tone = Math.round(
+        255 * Math.pow(adjustedBrightness, gamma)
+    );
 
-}
+    if (mode === "black") {
 
-else if (colorMode === "pink") {
+        return `rgb(${tone},${tone},${tone})`;
 
-    resultCtx.fillStyle = "#b51e50";
+    }
 
-}            // Draw phrase
+    if (mode === "pink") {
 
-            resultCtx.fillText(
-                phrase,
-                x,
-                y + CELL_HEIGHT / 2,
-                CELL_WIDTH
-            );
+        const t = tone / 255;
 
-        }
+        const pr = Math.round(100 + 155 * t);
+
+        const pg = Math.round(255 * t);
+
+        const pb = Math.round(30 + 225 * t);
+
+        return `rgb(${pr},${pg},${pb})`;
 
     }
 
 }
 
+async function generateArtwork() {
 
-// ========================================
-// ZOOM CONTROL
-// ========================================
+    if (!uploadedImage) {
 
-const zoomSlider =
-    document.getElementById("zoomSlider");
+        alert("Please upload a photograph first.");
 
-const zoomValue =
-    document.getElementById("zoomValue");
+        return;
 
-const resultWrap =
-    document.getElementById("resultWrap");
+    }
 
-zoomSlider.addEventListener("input", function() {
+    const generateButton =
+        document.getElementById("generateButton");
 
-    const zoom = Number(this.value);
+    generateButton.disabled = true;
 
-    zoomValue.textContent = zoom + "%";
+    document.getElementById("pngButton")
+        .disabled = true;
 
-    resultCanvas.style.width = zoom + "%";
+    document.getElementById("svgButton")
+        .disabled = true;
 
-});
+    document.getElementById("imageUpload")
+        .disabled = true;
 
+    artworkReady = false;
 
-// ========================================
-// DOWNLOAD PNG
-// ========================================
+    svgElements = [];
 
-downloadBtn.addEventListener("click", function() {
+    progress.value = 0;
 
-    if (!generated) return;
+    statusText.textContent =
+        "Generating ultra-dense micro text...";
+
+    await new Promise(resolve =>
+        setTimeout(resolve, 50)
+    );
+
+    try {
+
+        const resolution = Number(
+            document.getElementById("resolution").value
+        );
+
+        const density = Number(
+            document.getElementById("density").value
+        );
+
+        const darkness = Number(
+            document.getElementById("darkness").value
+        ) / 100;
+
+        const contrast = Number(
+            document.getElementById("contrast").value
+        ) / 100;
+
+        const colorMode =
+            document.getElementById("colorMode").value;
+
+        const ratio =
+            uploadedImage.width / uploadedImage.height;
+
+        let width;
+        let height;
+
+        if (ratio >= 1) {
+
+            width = resolution;
+
+            height = Math.max(
+                1, Math.round(resolution / ratio)
+            );
+
+        } else {
+
+            height = resolution;
+
+            width = Math.max(
+                1, Math.round(resolution * ratio)
+            );
+
+        }
+
+        resultCanvas.width = width;
+
+        resultCanvas.height = height;
+
+        artworkWidth = width;
+
+        artworkHeight = height;
+
+        resultCtx.fillStyle = "#ffffff";
+
+        resultCtx.fillRect(0, 0, width, height);
+
+        // Use a smaller sampling canvas to save memory.
+
+        const tempCanvas =
+            document.createElement("canvas");
+
+        const sampleScale =
+            Math.min(1, 2000 / Math.max(width, height));
+
+        tempCanvas.width = Math.max(
+            1, Math.round(width * sampleScale)
+        );
+
+        tempCanvas.height = Math.max(
+            1, Math.round(height * sampleScale)
+        );
+
+        const tempCtx = tempCanvas.getContext(
+            "2d",
+            { willReadFrequently: true }
+        );
+
+        tempCtx.fillStyle = "#ffffff";
+
+        tempCtx.fillRect(
+            0, 0, tempCanvas.width, tempCanvas.height
+        );
+
+        tempCtx.drawImage(
+            uploadedImage,
+            0,
+            0,
+            tempCanvas.width,
+            tempCanvas.height
+        );
+
+        const pixels = tempCtx.getImageData(
+            0,
+            0,
+            tempCanvas.width,
+            tempCanvas.height
+        ).data;
+
+        // 20x reduction relative to the base text size.
+
+        const baseFontSize = resolution / 100;
+
+        let FONT_SIZE = baseFontSize / density;
+
+        const fontFamily =
+            "Arial, sans-serif";
+
+        // Measure each phrase to remove fixed gaps.
+
+        function measurePhrases() {
+
+            resultCtx.font =
+                `900 ${FONT_SIZE}px ${fontFamily}`;
+
+            return languages.map(phrase => {
+
+                return Math.max(
+                    FONT_SIZE,
+                    resultCtx.measureText(phrase).width
+                );
+
+            });
+
+        }
+
+        let phraseWidths = measurePhrases();
+
+        let averageWidth =
+            phraseWidths.reduce((a, b) => a + b, 0)
+            / phraseWidths.length;
+
+        let CELL_HEIGHT = FONT_SIZE * 1.05;
+
+        let estimatedCount =
+            (width * height) /
+            (averageWidth * CELL_HEIGHT);
+
+        // Protect the browser from excessive rendering.
+
+        if (estimatedCount > MAX_PHRASES) {
+
+            FONT_SIZE *= Math.sqrt(
+                estimatedCount / MAX_PHRASES
+            );
+
+            phraseWidths = measurePhrases();
+
+            CELL_HEIGHT = FONT_SIZE * 1.05;
+
+        }
+
+        artworkFontSize = FONT_SIZE;
+
+        // Almost no horizontal or vertical spacing.
+
+        const LETTER_GAP = FONT_SIZE * 0.08;
+
+        resultCtx.font =
+            `900 ${FONT_SIZE}px ${fontFamily}`;
+
+        resultCtx.textBaseline = "middle";
+
+        resultCtx.textAlign = "left";
+
+        let languageIndex = 0;
+
+        let textCount = 0;
+
+        let rowCount = 0;
+
+        const totalRows =
+            Math.ceil(height / CELL_HEIGHT);
+
+        for (
+            let y = 0;
+            y < height;
+            y += CELL_HEIGHT
+        ) {
+
+            let x = 0;
+
+            while (x < width) {
+
+                const index =
+                    languageIndex % languages.length;
+
+                const phrase = languages[index];
+
+                const phraseWidth =
+                    phraseWidths[index];
+
+                const sampleX = clamp(
+                    Math.floor(
+                        (x + phraseWidth / 2)
+                        / width * tempCanvas.width
+                    ),
+                    0,
+                    tempCanvas.width - 1
+                );
+
+                const sampleY = clamp(
+                    Math.floor(
+                        (y + CELL_HEIGHT / 2)
+                        / height * tempCanvas.height
+                    ),
+                    0,
+                    tempCanvas.height - 1
+                );
+
+                const pixelIndex = (
+                    sampleY * tempCanvas.width +
+                    sampleX
+                ) * 4;
+
+                const r = pixels[pixelIndex];
+
+                const g = pixels[pixelIndex + 1];
+
+                const b = pixels[pixelIndex + 2];
+
+                const color = getColor(
+                    r,
+                    g,
+                    b,
+                    colorMode,
+                    darkness,
+                    contrast
+                );
+
+                const textY =
+                    y + CELL_HEIGHT / 2;
+
+                resultCtx.fillStyle = color;
+
+                resultCtx.fillText(
+                    phrase,
+                    x,
+                    textY
+                );
+
+                svgElements.push(
+                    `<text x="${x.toFixed(3)}" ` +
+                    `y="${textY.toFixed(3)}" ` +
+                    `fill="${color}">` +
+                    `${escapeXML(phrase)}</text>`
+                );
+
+                x += phraseWidth + LETTER_GAP;
+
+                languageIndex++;
+
+                textCount++;
+
+            }
+
+            rowCount++;
+
+            if (rowCount % 25 === 0) {
+
+                progress.value = Math.min(
+                    100,
+                    rowCount / totalRows * 100
+                );
+
+                statusText.textContent =
+                    "Generating artwork... " +
+                    Math.round(progress.value) +
+                    "% | " +
+                    textCount.toLocaleString() +
+                    " phrases";
+
+                await new Promise(resolve =>
+                    setTimeout(resolve, 0)
+                );
+
+            }
+
+        }
+
+        progress.value = 100;
+
+        artworkReady = true;
+
+        resetZoom();
+
+        document.getElementById("pngButton")
+            .disabled = false;
+
+        document.getElementById("svgButton")
+            .disabled = false;
+
+        statusText.textContent =
+            "Artwork completed! " +
+            textCount.toLocaleString() +
+            " phrases | " +
+            width + " × " + height +
+            " px | Font: " +
+            FONT_SIZE.toFixed(2) + " px";
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusText.textContent =
+            "Generation failed. Try a lower resolution " +
+            "or smaller text reduction value.";
+
+    } finally {
+
+        generateButton.disabled = false;
+
+        document.getElementById("imageUpload")
+            .disabled = false;
+
+    }
+
+}
+
+function downloadPNG() {
+
+    if (!artworkReady) return;
+
+    statusText.textContent =
+        "Preparing high-resolution PNG...";
 
     resultCanvas.toBlob(function(blob) {
 
         if (!blob) {
-            status.textContent = "Unable to export artwork.";
+
+            alert(
+                "PNG export failed. Try a lower resolution."
+            );
+
             return;
+
         }
 
-        const url = URL.createObjectURL(blob);
+        downloadBlob(
+            blob,
+            "love-micro-text-art.png"
+        );
 
-        const link = document.createElement("a");
-
-        link.href = url;
-
-        link.download =
-            "love-in-60-languages-artwork.png";
-
-        link.click();
-
-        setTimeout(function() {
-            URL.revokeObjectURL(url);
-        }, 1000);
+        statusText.textContent =
+            "PNG artwork is ready.";
 
     }, "image/png");
 
-});
+}
+
+function downloadSVG() {
+
+    if (!artworkReady) return;
+
+    const svgStart =
+
+        `<?xml version="1.0" encoding="UTF-8"?>` +
+
+        `<svg xmlns="http://www.w3.org/2000/svg" ` +
+
+        `width="${artworkWidth}" ` +
+
+        `height="${artworkHeight}" ` +
+
+        `viewBox="0 0 ${artworkWidth} ${artworkHeight}" ` +
+
+        `overflow="hidden">` +
+
+        `<rect width="100%" height="100%" fill="white"/>` +
+
+        `<g font-family="Arial, sans-serif" ` +
+
+        `font-size="${artworkFontSize}" ` +
+
+        `font-weight="900" ` +
+
+        `dominant-baseline="central" ` +
+
+        `xml:space="preserve">`;
+
+    const blob = new Blob(
+
+        [
+            svgStart,
+            ...svgElements,
+            "</g></svg>"
+        ],
+
+        {
+            type: "image/svg+xml;charset=utf-8"
+        }
+
+    );
+
+    downloadBlob(
+        blob,
+        "love-micro-text-vector.svg"
+    );
+
+}
+
+function downloadBlob(blob, filename) {
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = filename;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 5000);
+
+}
+
+function applyZoom() {
+
+    resultCanvas.style.width =
+        (zoom * 100) + "%";
+
+    resultCanvas.style.height = "auto";
+
+    document.getElementById("zoomLevel")
+        .textContent =
+            Math.round(zoom * 100) + "%";
+
+}
+
+function zoomIn() {
+
+    zoom = Math.min(zoom * 1.5, 100);
+
+    applyZoom();
+
+}
+
+function zoomOut() {
+
+    zoom = Math.max(zoom / 1.5, 0.25);
+
+    applyZoom();
+
+}
+
+function resetZoom() {
+
+    zoom = 1;
+
+    applyZoom();
+
+    preview.scrollTop = 0;
+
+    preview.scrollLeft = 0;
+
+}
+
+function resetArtwork() {
+
+    if (
+        document.getElementById("generateButton")
+            .disabled
+    ) return;
+
+    uploadedImage = null;
+
+    artworkReady = false;
+
+    svgElements = [];
+
+    resultCanvas.width = 300;
+
+    resultCanvas.height = 150;
+
+    resultCtx.clearRect(
+        0,
+        0,
+        resultCanvas.width,
+        resultCanvas.height
+    );
+
+    document.getElementById("imageUpload").value = "";
+
+    document.getElementById("pngButton")
+        .disabled = true;
+
+    document.getElementById("svgButton")
+        .disabled = true;
+
+    progress.value = 0;
+
+    statusText.textContent =
+        "Upload your photograph to begin.";
+
+    resetZoom();
+
+}
 
 </script>
 
